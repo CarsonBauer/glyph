@@ -2,6 +2,7 @@
 #include <string.h>
 #include <stddef.h>
 #include <stdlib.h>
+#include <unistd.h>
 #include "parser.h"
 
 const CommandEntry commandDict[] = {
@@ -98,7 +99,7 @@ ParsedCommand parseArgs(int argc, char **argv) {
     .model = NULL,
     .host = NULL,
     .ascii_mode = 0,
-    .stdin_mode = 0
+    .stdin_mode = !isatty(STDIN_FILENO)
   };
 
   if (argc == 1) {
@@ -133,4 +134,3 @@ ParsedCommand parseArgs(int argc, char **argv) {
 
   return parsedCommand;
 }
-
